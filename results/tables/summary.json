@@ -1,0 +1,398 @@
+{
+ "main": [
+  {
+   "Method": "B0 Static plan",
+   "cost": 23746.622950819674,
+   "wait_min": 5936.6557377049185,
+   "n_wait": 132.5737704918033,
+   "n_wait15": 81.59016393442623,
+   "n_reassign": 0.0,
+   "n_late_reassign": 0.0,
+   "n_moved_remote": 0.0,
+   "decision_ms_median": 0.0007410073790270985,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": 463.34864329855213,
+   "p_vs_ref": 9.239952282714919e-22,
+   "win_rate_vs_ref": 0.0
+  },
+  {
+   "Method": "B1r Reactive greedy",
+   "cost": 4153.180327868852,
+   "wait_min": 69.93442622950819,
+   "n_wait": 25.639344262295083,
+   "n_wait15": 0.09016393442622951,
+   "n_reassign": 106.13934426229508,
+   "n_late_reassign": 106.13934426229508,
+   "n_moved_remote": 22.975409836065573,
+   "decision_ms_median": 0.0036332048246728067,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": -1.4727901342117429,
+   "p_vs_ref": 0.36641562191574617,
+   "win_rate_vs_ref": 0.5327868852459017
+  },
+  {
+   "Method": "B1 Proactive greedy",
+   "cost": 4360.016393442623,
+   "wait_min": 32.52459016393443,
+   "n_wait": 6.860655737704918,
+   "n_wait15": 0.27049180327868855,
+   "n_reassign": 227.99180327868854,
+   "n_late_reassign": 46.967213114754095,
+   "n_moved_remote": 33.68852459016394,
+   "decision_ms_median": 0.003698769552236161,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": 3.434047236622582,
+   "p_vs_ref": 1.894249299423678e-05,
+   "win_rate_vs_ref": 0.3114754098360656
+  },
+  {
+   "Method": "B1t Threshold greedy",
+   "cost": 3990.2131147540986,
+   "wait_min": 29.62295081967213,
+   "n_wait": 8.60655737704918,
+   "n_wait15": 0.10655737704918032,
+   "n_reassign": 173.58196721311475,
+   "n_late_reassign": 63.41803278688525,
+   "n_moved_remote": 28.918032786885245,
+   "decision_ms_median": 0.005252880700787509,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": -5.338912849870287,
+   "p_vs_ref": 1.0771913943709763e-09,
+   "win_rate_vs_ref": 0.7540983606557377
+  },
+  {
+   "Method": "B2 Rolling CP-SAT",
+   "cost": 4215.262295081967,
+   "wait_min": 29.57377049180328,
+   "n_wait": 9.139344262295081,
+   "n_wait15": 0.10655737704918032,
+   "n_reassign": 210.35245901639345,
+   "n_late_reassign": 55.85245901639344,
+   "n_moved_remote": 29.21311475409836,
+   "decision_ms_median": 339.0696478671715,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": 0.0,
+   "p_vs_ref": NaN,
+   "win_rate_vs_ref": NaN
+  },
+  {
+   "Method": "PPO single agent",
+   "cost": 3512.9590163934427,
+   "wait_min": 45.545081967213115,
+   "n_wait": 12.258196721311476,
+   "n_wait15": 0.23770491803278687,
+   "n_reassign": 167.74180327868854,
+   "n_late_reassign": 54.18032786885246,
+   "n_moved_remote": 18.991803278688526,
+   "decision_ms_median": 5.035882997498313,
+   "cost_sd_seeds": 113.91374325770806,
+   "delta_vs_ref_pct": -16.66096269994671,
+   "p_vs_ref": 9.306388238932541e-21,
+   "win_rate_vs_ref": 0.9918032786885246
+  },
+  {
+   "Method": "IPPO (local critics)",
+   "cost": 3409.22131147541,
+   "wait_min": 41.25,
+   "n_wait": 13.28688524590164,
+   "n_wait15": 0.11475409836065574,
+   "n_reassign": 144.2827868852459,
+   "n_late_reassign": 57.10655737704918,
+   "n_moved_remote": 21.975409836065573,
+   "decision_ms_median": 4.393170699362689,
+   "cost_sd_seeds": 30.428775419912952,
+   "delta_vs_ref_pct": -19.121965068389255,
+   "p_vs_ref": 1.2735272550843178e-21,
+   "win_rate_vs_ref": 0.9918032786885246
+  },
+  {
+   "Method": "MAPPO, raw team reward",
+   "cost": 7340.459016393443,
+   "wait_min": 1173.844262295082,
+   "n_wait": 62.60655737704918,
+   "n_wait15": 20.87704918032787,
+   "n_reassign": 86.48360655737704,
+   "n_late_reassign": 78.15573770491804,
+   "n_moved_remote": 7.237704918032787,
+   "decision_ms_median": 3.946843042733056,
+   "cost_sd_seeds": NaN,
+   "delta_vs_ref_pct": 74.14002979026257,
+   "p_vs_ref": 9.95149070799086e-22,
+   "win_rate_vs_ref": 0.01639344262295082
+  },
+  {
+   "Method": "MAPPO (proposed)",
+   "cost": 3450.366120218579,
+   "wait_min": 55.05737704918034,
+   "n_wait": 16.333333333333332,
+   "n_wait15": 0.2540983606557377,
+   "n_reassign": 130.70765027322403,
+   "n_late_reassign": 63.7103825136612,
+   "n_moved_remote": 21.62841530054645,
+   "decision_ms_median": 5.263543578661225,
+   "cost_sd_seeds": 48.29566161420063,
+   "delta_vs_ref_pct": -18.14587376343835,
+   "p_vs_ref": 1.4767244997540798e-21,
+   "win_rate_vs_ref": 0.9918032786885246
+  },
+  {
+   "Method": "MAPPO-DR (closure randomisation)",
+   "cost": 3545.9617486338802,
+   "wait_min": 70.4863387978142,
+   "n_wait": 15.98633879781421,
+   "n_wait15": 0.5218579234972678,
+   "n_reassign": 137.9672131147541,
+   "n_late_reassign": 62.07377049180329,
+   "n_moved_remote": 21.42896174863388,
+   "decision_ms_median": 4.179579640937145,
+   "cost_sd_seeds": 135.0945246563854,
+   "delta_vs_ref_pct": -15.878028449830355,
+   "p_vs_ref": 1.3520566023845192e-20,
+   "win_rate_vs_ref": 0.9836065573770492
+  }
+ ],
+ "regime": [
+  {
+   "regime": "degrade",
+   "B1r-reactive": 5335.5,
+   "B1t-threshold": 5250.642857142857,
+   "B2-rolling-cpsat": 5725.642857142857,
+   "mappo": 4598.714285714285
+  },
+  {
+   "regime": "normal",
+   "B1r-reactive": 3801.0,
+   "B1t-threshold": 3614.7659574468084,
+   "B2-rolling-cpsat": 3765.3617021276596,
+   "mappo": 3108.3049645390074
+  }
+ ],
+ "realism": [
+  {
+   "source": "Full generator (DASA'26)",
+   "real_cost": 3450.3661202185795,
+   "real_sd": 48.29566161420063,
+   "n_seeds": 3,
+   "real_wait": 55.057377049180324,
+   "real_reassign": 130.70765027322403,
+   "sim_cost": 2656.827981747266,
+   "delta_pct": 0.0,
+   "sim_to_real_gap_pct": 29.867877932746023
+  },
+  {
+   "source": "Without propagation",
+   "real_cost": 3544.0,
+   "real_sd": 13.492988414772766,
+   "n_seeds": 2,
+   "real_wait": 47.782786885245905,
+   "real_reassign": 153.79098360655738,
+   "sim_cost": 2764.6872564885916,
+   "delta_pct": 2.7137375141942583,
+   "sim_to_real_gap_pct": 28.188097647659706
+  },
+  {
+   "source": "Independent delays",
+   "real_cost": 3406.368852459016,
+   "real_sd": 31.124290286653956,
+   "n_seeds": 2,
+   "real_wait": 50.35245901639344,
+   "real_reassign": 127.51639344262296,
+   "sim_cost": 2639.6125650864997,
+   "delta_pct": -1.2751478024823673,
+   "sim_to_real_gap_pct": 29.048061731263584
+  },
+  {
+   "source": "Historical 2023 days only",
+   "real_cost": 3485.3360655737706,
+   "real_sd": 62.95568735449414,
+   "n_seeds": 2,
+   "real_wait": 56.282786885245905,
+   "real_reassign": 130.49180327868854,
+   "sim_cost": 2718.1441206794307,
+   "delta_pct": 1.0135140485606156,
+   "sim_to_real_gap_pct": 28.224844262583535
+  }
+ ],
+ "stress": [
+  {
+   "setting": "Nominal",
+   "method": "B1r-reactive",
+   "cost": 4153.180327868852,
+   "wait": 69.93442622950819
+  },
+  {
+   "setting": "Nominal",
+   "method": "B1-greedy",
+   "cost": 4360.016393442623,
+   "wait": 32.52459016393443
+  },
+  {
+   "setting": "Nominal",
+   "method": "B1t-threshold",
+   "cost": 3990.2131147540986,
+   "wait": 29.62295081967213
+  },
+  {
+   "setting": "Nominal",
+   "method": "B2-rolling-cpsat",
+   "cost": 4215.262295081967,
+   "wait": 29.57377049180328
+  },
+  {
+   "setting": "Nominal",
+   "method": "mappo",
+   "cost": 3450.366120218579,
+   "wait": 55.05737704918034
+  },
+  {
+   "setting": "Nominal",
+   "method": "mappodr",
+   "cost": 3545.9617486338802,
+   "wait": 70.4863387978142
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "B1r-reactive",
+   "cost": 6829.245901639344,
+   "wait": 118.04918032786885
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "B1-greedy",
+   "cost": 6231.540983606557,
+   "wait": 83.82786885245902
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "B1t-threshold",
+   "cost": 5835.196721311476,
+   "wait": 70.45901639344262
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "B2-rolling-cpsat",
+   "cost": 6096.2786885245905,
+   "wait": 77.77868852459017
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "mappo",
+   "cost": 5232.8579234972685,
+   "wait": 88.1120218579235
+  },
+  {
+   "setting": "10\\% stands closed",
+   "method": "mappodr",
+   "cost": 5341.797814207651,
+   "wait": 108.99453551912566
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "B1r-reactive",
+   "cost": 10608.213114754099,
+   "wait": 356.37704918032784
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "B1-greedy",
+   "cost": 9405.540983606557,
+   "wait": 377.8196721311475
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "B1t-threshold",
+   "cost": 8865.655737704918,
+   "wait": 323.1967213114754
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "B2-rolling-cpsat",
+   "cost": 9241.11475409836,
+   "wait": 361.4672131147541
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "mappo",
+   "cost": 8013.234972677596,
+   "wait": 278.39071038251365
+  },
+  {
+   "setting": "20\\% stands closed",
+   "method": "mappodr",
+   "cost": 8198.672131147541,
+   "wait": 342.76229508196724
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "B1r-reactive",
+   "cost": 4153.180327868852,
+   "wait": 69.93442622950819
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "B1-greedy",
+   "cost": 3770.2950819672133,
+   "wait": 29.131147540983605
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "B1t-threshold",
+   "cost": 3569.377049180328,
+   "wait": 29.065573770491802
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "B2-rolling-cpsat",
+   "cost": 3718.934426229508,
+   "wait": 34.795081967213115
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "mappo",
+   "cost": 3292.8579234972676,
+   "wait": 49.28688524590164
+  },
+  {
+   "setting": "$\\sigma_0$ = 5 min",
+   "method": "mappodr",
+   "cost": 3408.273224043716,
+   "wait": 66.38524590163935
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "B1r-reactive",
+   "cost": 4153.180327868852,
+   "wait": 69.93442622950819
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "B1-greedy",
+   "cost": 5855.852459016393,
+   "wait": 39.59836065573771
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "B1t-threshold",
+   "cost": 5283.213114754099,
+   "wait": 31.172131147540984
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "B2-rolling-cpsat",
+   "cost": 5810.836065573771,
+   "wait": 32.442622950819676
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "mappo",
+   "cost": 3891.5081967213114,
+   "wait": 61.9207650273224
+  },
+  {
+   "setting": "$\\sigma_0$ = 20 min",
+   "method": "mappodr",
+   "cost": 3899.032786885246,
+   "wait": 75.72131147540983
+  }
+ ]
+}

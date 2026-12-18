@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Method & Cost & $\Delta$ vs B2 & Wait (min) & Waiting a/c & Wait $>$15 & Reassign. & Late & Remote & ms \\
+\midrule
+B0 Static plan & 23\,747 & +463.3\%$^{*}$ & 5\,937 & 132.6 & 81.6 & 0 & 0 & 0.0 & 0.0 \\
+B1r Reactive greedy & 4\,153 & -1.5\% & 70 & 25.6 & 0.1 & 106 & 106 & 23.0 & 0.0 \\
+B1 Proactive greedy & 4\,360 & +3.4\%$^{*}$ & 33 & 6.9 & 0.3 & 228 & 47 & 33.7 & 0.0 \\
+B1t Threshold greedy & 3\,990 & -5.3\%$^{*}$ & 30 & 8.6 & 0.1 & 174 & 63 & 28.9 & 0.0 \\
+B2 Rolling CP-SAT & 4\,215 & -- & 30 & 9.1 & 0.1 & 210 & 56 & 29.2 & 339.1 \\
+PPO single agent & 3\,513 $\pm$ 114 & -16.7\%$^{*}$ & 46 & 12.3 & 0.2 & 168 & 54 & 19.0 & 5.0 \\
+IPPO (local critics) & 3\,409 $\pm$ 30 & -19.1\%$^{*}$ & 41 & 13.3 & 0.1 & 144 & 57 & 22.0 & 4.4 \\
+MAPPO, raw team reward & 7\,340 & +74.1\%$^{*}$ & 1\,174 & 62.6 & 20.9 & 86 & 78 & 7.2 & 3.9 \\
+\textbf{MAPPO (proposed)} & \textbf{3\,450 $\pm$ 48} & \textbf{-18.1\%$^{*}$} & \textbf{55} & \textbf{16.3} & \textbf{0.3} & \textbf{131} & \textbf{64} & \textbf{21.6} & \textbf{5.3} \\
+MAPPO-DR (closure randomisation) & 3\,546 $\pm$ 135 & -15.9\%$^{*}$ & 70 & 16.0 & 0.5 & 138 & 62 & 21.4 & 4.2 \\
+\bottomrule
+\end{tabular}

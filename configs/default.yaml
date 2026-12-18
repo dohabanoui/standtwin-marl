@@ -1,0 +1,70 @@
+# standtwin-marl — configuration par défaut (hub CLT)
+hub: CLT
+paths:
+  rotations: data/processed/rotations_CLT.parquet
+  regime: data/processed/regime_CLT.parquet
+  params: data/processed/params_CLT_train2023.json
+  osm: data/raw/osm/clt_map.osm
+  layout: data/layout/clt_stands.csv
+  plans: data/plans
+  results: results
+  models: results/models
+
+split:
+  train: {start: "2023-01-01", end: "2023-10-31"}   # entraînement (scénarios sur programmes 2023)
+  val:   {start: "2023-11-01", end: "2023-12-31"}   # sélection de modèle (rejeu réel 2023)
+  test:  {start: "2024-01-01", end: "2024-12-31"}   # test final (rejeu réel 2024)
+  test_every: 3                                      # 122 journées (comme DASA'26) ; méthodes rapides aussi sur 366 j
+
+layout:
+  # Hypothèses d'usage des jetées de CLT (documentées dans l'article) :
+  # A : toutes compagnies (non-AA prioritaire) ; B, C, D : groupe AA ; E : régionales du groupe AA.
+  aa_group: [AA, OH, MQ]
+  zone_max_cat: {A: NB, B: NB, C: NB, D: WB, E: RJ, R: WB}   # postes éloignés : aires au large, gros porteurs admis
+  zone_carriers: {A: all, B: aa, C: aa, D: aa, E: aa, R: all}
+  remote_prefixes: [H, T, SC]       # postes OSM non rattachés à une porte = stands éloignés
+  remote_distance_min_m: 600
+
+twin:
+  b_plan: 15          # marge du plan de la veille (min)
+  b_phys: 5           # dégagement physique minimal entre deux occupations (min)
+  eta_horizons: [120, 90, 60, 30, 15]
+  eta_sigma0: 10.0    # écart-type de l'erreur d'ETA à 60 min (hypothèse, testée en E5)
+  eta_alpha: 0.5
+  wait_recheck: 10    # nouvelle décision toutes les 10 min pour un avion en attente
+  late_threshold: 20  # réaffectation « tardive » si < 20 min avant l'arrivée
+  plan_time_limit_s: 0   # 0 = plan glouton par coût (CP-SAT complet sans solution en 8 s sur ~700 rotations)
+  mtt: {RJ: 44, NB: 47, WB: 60}   # temps de rotation minimal estimé dans DASA'26
+  rolling_period: 15     # B2 : ré-optimisation toutes les 15 min
+  rolling_window: 120    # B2 : rotations dont l'ETA est dans les 120 prochaines minutes
+  rolling_time_limit_s: 2.0
+
+cost:                 # coût opérationnel (unités de coût ; 1 réaffectation = 2,5 min d'attente)
+  wait_min: 4.0       # par minute d'attente sur l'aire (passagers retardés, taxiway bloqué)
+  reassign: 10.0
+  late_reassign: 20.0 # s'ajoute à reassign
+  remote: 30.0        # par rotation déplacée vers un stand éloigné
+  aa_on_A: 0.0        # pénalité du plan pour AA en jetée A (plan seulement)
+
+policy:
+  n_own: 16           # stands candidats de la jetée (pré-sélection par ajustement)
+  n_remote: 4
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+
+ppo:
+  updates: 30
+  episodes_per_update: 16
+  workers: 8
+  epochs: 4
+  minibatch: 512
+  lr: 3.0e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip: 0.2
+  ent_coef: 0.02
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  reward_scale: 0.005
+  reward: flight        # flight = coût décomposé par rotation (défaut) | team = coût d'équipe brut (ablation)

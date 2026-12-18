@@ -1,0 +1,8 @@
+{
+ "variant": "mappodr",
+ "source": "proposed",
+ "seed": 1,
+ "updates": 30,
+ "best_val_cost": 2602.6666666666665,
+ "best_update": 19
+}

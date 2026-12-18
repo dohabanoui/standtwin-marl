@@ -1,0 +1,8 @@
+{
+ "variant": "ppo_central",
+ "source": "proposed",
+ "seed": 1,
+ "updates": 30,
+ "best_val_cost": 2561.6190476190477,
+ "best_update": 19
+}

@@ -1,0 +1,8 @@
+{
+ "variant": "ippo",
+ "source": "proposed",
+ "seed": 1,
+ "updates": 30,
+ "best_val_cost": 2439.714285714286,
+ "best_update": 19
+}

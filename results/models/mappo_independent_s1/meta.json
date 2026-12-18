@@ -1,0 +1,8 @@
+{
+ "variant": "mappo",
+ "source": "independent",
+ "seed": 1,
+ "updates": 30,
+ "best_val_cost": 2478.8571428571427,
+ "best_update": 19
+}

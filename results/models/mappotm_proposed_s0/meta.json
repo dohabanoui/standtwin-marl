@@ -1,0 +1,8 @@
+{
+ "variant": "mappotm",
+ "source": "proposed",
+ "seed": 0,
+ "updates": 30,
+ "best_val_cost": 4680.0952380952385,
+ "best_update": 29
+}
