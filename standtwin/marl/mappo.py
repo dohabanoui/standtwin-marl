@@ -35,6 +35,10 @@ def _episode(policy, job, greedy=False):
                    central=job.get("central", False), closed_frac=job.get("closed_frac", 0.0),
                    closure_seed=job.get("closure_seed", 0))
     buf = {k: [] for k in ("flight", "cand", "mask", "glob", "action", "logp", "value", "cost", "fid", "fcost")}
+    if not greedy:
+        # Actions are sampled in parallel workers: one seed per episode makes a training run reproducible whatever
+        # worker handles the episode. (Added after the published policies were trained; see README.md.)
+        torch.manual_seed((int(job["scen_seed"]) * 1_000_003 + int(job["eta_seed"])) % (2 ** 63))
     gen = sim.decisions()
     times = []
     try:

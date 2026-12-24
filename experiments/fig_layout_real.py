@@ -8,6 +8,7 @@ Sorties : results/figures/fig_layout_real.{pdf,svg,png} (version propre)
 from __future__ import annotations
 
 import math
+import argparse
 import os
 import xml.etree.ElementTree as ET
 
@@ -18,7 +19,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, Polygon
 
-from standtwin.config import load_config
+from standtwin.config import add_output_args, load_config, set_output
 
 ZC = {"A": "#1F77B4", "B": "#E67E22", "C": "#27AE60", "D": "#C0392B", "E": "#8E44AD", "R": "#7F8C8D"}
 # dimensions approximatives (m) : longueur, envergure
@@ -186,6 +187,7 @@ def draw(annotated=False, out_name="fig_layout_real"):
     ax.set_aspect("equal"); ax.axis("off")
     fig.tight_layout(pad=0.2)
     out = os.path.join(cfg["paths"]["results"], "figures")
+    os.makedirs(out, exist_ok=True)
     for ext in ("pdf", "svg", "png"):
         fig.savefig(os.path.join(out, f"{out_name}.{ext}"), dpi=300 if ext == "png" else None)
     plt.close(fig)
@@ -193,6 +195,9 @@ def draw(annotated=False, out_name="fig_layout_real"):
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    add_output_args(ap)
+    set_output(ap.parse_args())
     draw(False, "fig_layout_real")
     draw(True, "fig_layout_real_annotated")
     print("ok")

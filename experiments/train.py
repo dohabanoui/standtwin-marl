@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import os
 
-from standtwin.config import load_config
+from standtwin.config import add_output_args, load_config, set_output
 from standtwin.marl.mappo import train
 
 
@@ -23,7 +23,9 @@ def main():
     ap.add_argument("--updates", type=int, default=None)
     ap.add_argument("--episodes", type=int, default=None)
     ap.add_argument("--workers", type=int, default=None)
+    add_output_args(ap)
     a = ap.parse_args()
+    set_output(a)
     cfg = load_config()
     if a.episodes:
         cfg["ppo"]["episodes_per_update"] = a.episodes

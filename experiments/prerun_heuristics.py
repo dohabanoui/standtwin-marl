@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import os
 
-from standtwin.config import load_config
+from standtwin.config import add_output_args, load_config, set_output
 from standtwin.eval.run_eval import run, test_jobs
 
 H5 = ("B0-static", "B1r-reactive", "B1-greedy", "B1t-threshold", "B2-rolling-cpsat")
@@ -16,7 +16,9 @@ H4 = ("B1r-reactive", "B1-greedy", "B1t-threshold", "B2-rolling-cpsat")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=2)
+    add_output_args(ap)
     a = ap.parse_args()
+    set_output(a)
     cfg = load_config()
     res = cfg["paths"]["results"]
     sets = [("eval_main", test_jobs(cfg), H5)]

@@ -1,8 +1,8 @@
-"""Figures 3 et 4 de la version COMMTR, dessinees a la largeur d'une colonne (8 cm) en Times New Roman 9 pt
-(consigne du modele COMMTR). Memes donnees que make_tables.py (results/eval_*.csv), aucune valeur modifiee.
-Usage : PYTHONPATH=. python -P experiments/fig_ctr.py <dossier de sortie>"""
+"""Figures 3 and 4 of the article, drawn at single-column width (8 cm, Times New Roman 9 pt).
+Same data as make_tables.py (eval_*.csv); no value is modified.
+Usage (any shell): python -m experiments.fig_ctr [--out DIR]"""
+import argparse
 import os
-import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -10,9 +10,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from experiments.make_tables import LABEL, ORDER, per_day
+from standtwin.config import add_output_args, load_config, set_output
 
-RES = "results"
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "figures")
+_ap = argparse.ArgumentParser()
+add_output_args(_ap)
+set_output(_ap.parse_args())
+RES = load_config()["paths"]["results"]
+OUT = os.path.join(RES, "figures")
 os.makedirs(OUT, exist_ok=True)
 CM = 1 / 2.54
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 9,

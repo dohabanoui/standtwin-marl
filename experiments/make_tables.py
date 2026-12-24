@@ -2,6 +2,7 @@
 d'entraînement. Toutes les valeurs de l'article viennent de ce script (jamais éditées à la main)."""
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import os
@@ -13,7 +14,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from standtwin.config import load_config
+from standtwin.config import add_output_args, load_config, set_output
 
 LABEL = {
     "B0-static": "B0 Static plan", "B1r-reactive": "B1r Reactive greedy", "B1-greedy": "B1 Proactive greedy",
@@ -228,9 +229,19 @@ def fig_regime(df, regime, figs, out):
     return t
 
 
+REQUIRED = ["eval_main.csv", "eval_simgap.csv", "eval_closure10.csv", "eval_closure20.csv", "eval_sigma5.csv",
+            "eval_sigma20.csv"]
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    add_output_args(ap)
+    set_output(ap.parse_args())
     cfg = load_config()
     res = cfg["paths"]["results"]
+    absent = [f for f in REQUIRED if not os.path.exists(os.path.join(res, f))]
+    if absent:
+        raise FileNotFoundError(f"missing in {res}: {', '.join(absent)}. Run experiments.run_all --stage eval first.")
     out = os.path.join(res, "tables"); figs = os.path.join(res, "figures")
     os.makedirs(out, exist_ok=True); os.makedirs(figs, exist_ok=True)
     main_csv = os.path.join(res, "eval_main.csv")

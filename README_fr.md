@@ -38,17 +38,23 @@ Python 3.12. `pip install -r requirements.txt`. Pas de GPU nécessaire (entraîn
 
 ## Reproduire
 
-```bash
-python -m standtwin.data.layout_osm              # configuration des stands (déjà fournie)
-python -m pytest tests -q                        # invariants du jumeau
-python -m experiments.run_all --stage train      # entraînement de toutes les politiques
-python -m experiments.run_all --stage eval       # évaluations E1–E5 sur les journées 2024
-python -m experiments.make_tables                # tables et figures de l'article
+`results/` contient les politiques et résultats publiés. Pour une reproduction propre, utiliser toujours un nouveau
+dossier de sortie (`--out`) : rien n'est sauté et `results/` n'est pas modifié. Voir README.md pour le détail.
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Out replication
 ```
 
-Sous Windows, `scripts/run_pipeline.ps1` enchaîne les trois étapes : 14 entraînements d'environ 7 min chacun,
-puis environ 1 h 30 d'évaluations sur 8 cœurs. La chaîne reprend là où elle s'est arrêtée : les modèles et
-les résultats déjà calculés sont sautés. Ne pas laisser le PC se mettre en veille pendant le calcul.
+La chaîne enchaîne 17 entraînements (5 à 15 min chacun, environ 2,2 h), les évaluations E1 à E5 (environ 2,4 h), les
+tables, les figures et la comparaison avec les valeurs publiées. Elle s'arrête à la première erreur. Ne pas laisser le
+PC se mettre en veille pendant le calcul.
+
+Reproduction complète du 23 décembre 2026 (`reproduction_check/`) : MAPPO 3 557 contre 3 450 publié, soit −15,6 % par
+rapport à CP-SAT (publié : −18,1 %) et −10,9 % par rapport à la meilleure heuristique (publié : −13,5 %).
+
+**Problème connu.** Dans le jumeau, les sources `proposed` et `noprop` donnent les mêmes journées : le simulateur impose
+déjà le temps minimal de rotation. L'écart « sans propagation » de la table 2 (+2,7 %) est une variation entre
+entraînements et ne doit pas être interprété. Vérification : `python -m experiments.check_scenario_sources`.
 
 ## Données
 
@@ -65,11 +71,9 @@ les résultats déjà calculés sont sautés. Ne pas laisser le PC se mettre en 
   groupe AA ; D seule jetée de contact gros porteurs ; stands éloignés OSM (préfixes H, T, SC) : toutes catégories.
 * Coût d'une journée : 4 × minutes d'attente + 10 par réaffectation + 20 si tardive (< 20 min de l'arrivée)
   + 30 si vers un stand éloigné non prévu. Une première calibration à 1 par minute d'attente conduisait la
-  politique à laisser attendre les avions (archivée dans `results/archive_cost_w1/`).
+  politique à laisser attendre les avions.
 * Plan de la veille : catégories les plus contraintes d'abord (WB, NB, RJ), puis coût minimal.
-* MAPPO-DR : randomisation des fermetures de stands (5 à 25 % sur la moitié des journées d'entraînement) ;
-  sans elle, la politique s'effondre quand des stands sont fermés (résultats archivés dans
-  `results/archive_before_keepmask/`).
+* MAPPO-DR : randomisation des fermetures de stands (5 à 25 % sur la moitié des journées d'entraînement).
 * BTS ne donne ni la porte réelle ni les ETA successives : l'erreur d'ETA est modélisée
   (σ(h) = σ0 (h/60)^0,5, σ0 = 10 min) et testée en sensibilité.
 * Le plan de la veille est un plan glouton par coût (passagers × distance, pénalité des stands éloignés),

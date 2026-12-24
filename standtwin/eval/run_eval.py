@@ -52,12 +52,13 @@ def _job(args):
     return k
 
 
-def run(methods: dict, jobs: list, workers: int = 8, out_csv: str | None = None, log=print) -> pd.DataFrame:
+def run(methods: dict, jobs: list, workers: int = 8, out_csv: str | None = None, log=print,
+        resume: bool = True) -> pd.DataFrame:
     """methods : {nom: None (heuristique) | {"dir":..., "variant":...}}."""
     tasks = [(m, j, mdl) for m, mdl in methods.items() for j in jobs]
     # reprise : on saute les (méthode, jour) déjà calculés dans out_csv ou dans le cache *_heur.csv
     rows, done = [], set()
-    if out_csv:
+    if out_csv and resume:
         for p in (out_csv, out_csv.replace(".csv", "_heur.csv")):
             if os.path.exists(p):
                 old = pd.read_csv(p)
